@@ -1,58 +1,153 @@
- <!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Solo Workout</title>
-  <link rel="stylesheet" href="style.css">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Leveling | Workout System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2,6,23,0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
+    }
+    header h1 {
+      color: #38bdf8;
+      font-size: 24px;
+    }
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #94a3b8;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #38bdf8; }.container { padding: 40px; max-width: 1200px; margin: auto; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: linear-gradient(145deg, #020617, #020617);
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.card h2 { font-size: 18px; color: #38bdf8; }
+.card p { font-size: 32px; margin-top: 10px; }
+
+.quests {
+  margin-top: 50px;
+}
+.quest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  background: rgba(15,23,42,0.8);
+  border: 1px solid #1e293b;
+}
+.quest button {
+  background: #38bdf8;
+  border: none;
+  color: #020617;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.quest button:disabled {
+  background: #334155;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.leaderboard {
+  margin-top: 50px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #1e293b;
+  text-align: left;
+}
+th { color: #38bdf8; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  margin-top: 60px;
+}
+
+  </style>
 </head>
-<body>
+<body><header>
+  <h1>SOLO LEVELING SYSTEM</h1>
+  <nav>
+    <a href="#">Dashboard</a>
+    <a href="#">Quests</a>
+    <a href="#">Leaderboard</a>
+  </nav>
+</header><div class="container">  <section class="stats">
+    <div class="card"><h2>LEVEL</h2><p id="level">1</p></div>
+    <div class="card"><h2>EXP</h2><p id="exp">0</p></div>
+    <div class="card"><h2>STRENGTH</h2><p id="str">10</p></div>
+    <div class="card"><h2>AGILITY</h2><p id="agi">10</p></div>
+  </section>  <section class="quests">
+    <h2 style="margin-bottom:20px;color:#38bdf8">DAILY QUESTS</h2>
+    <div class="quest">
+      <span>💪 50 Push-ups</span>
+      <button onclick="completeQuest(this, 20)">Complete</button>
+    </div>
+    <div class="quest">
+      <span>🏃 2 KM Run</span>
+      <button onclick="completeQuest(this, 30)">Complete</button>
+    </div>
+    <div class="quest">
+      <span>🧘 5 Min Plank</span>
+      <button onclick="completeQuest(this, 25)">Complete</button>
+    </div>
+  </section>  <section class="leaderboard">
+    <h2 style="margin-bottom:20px;color:#38bdf8">LEADERBOARD</h2>
+    <table>
+      <tr><th>Rank</th><th>Name</th><th>Level</th></tr>
+      <tr><td>1</td><td>You</td><td id="lbLevel">1</td></tr>
+    </table>
+  </section></div><footer>
+  © 2026 Solo Leveling System | Become Stronger Alone
+</footer><script>
+  let exp = 0;
+  let level = 1;
 
-<nav>
-  <div class="logo">SOLO<span>FIT</span></div>
-  <ul>
-    <li>Home</li>
-    <li>Workout</li>
-    <li>Mindset</li>
-  </ul>
-</nav>
-
-<section class="hero">
-  <h1>Train Alone.<br>Become Strong.</h1>
-  <p>Solo living • Home workout • Discipline</p>
-  <button>Start Today</button>
-</section>
-
-<section class="cards">
-  <div class="card">
-    <h2>💪 Strength</h2>
-    <p>Push-ups, Squats, Planks for real power.</p>
-  </div>
-
-  <div class="card">
-    <h2>🔥 Fat Burn</h2>
-    <p>HIIT, Jumping jacks, bodyweight cardio.</p>
-  </div>
-
-  <div class="card">
-    <h2>🧠 Mindset</h2>
-    <p>Solo life builds discipline and confidence.</p>
-  </div>
-</section>
-
-<section class="workout">
-  <h2>Daily Solo Workout</h2>
-  <ul>
-    <li>Push-ups – 20 × 3</li>
-    <li>Squats – 25 × 3</li>
-    <li>Plank – 45 sec × 3</li>
-    <li>Jump Rope – 3 min</li>
-  </ul>
-</section>
-
-<footer>
-  <p>© 2026 SOLOFIT | Built for Solo Warriors 💪</p>
-</footer>
-
-</body>
-  </html>
+  function completeQuest(btn, gain) {
+    btn.disabled = true;
+    btn.innerText = 'Completed';
+    exp += gain;
+    if (exp >= 100) {
+      exp -= 100;
+      level++;
+      document.getElementById('level').innerText = level;
+      document.getElementById('lbLevel').innerText = level;
+    }
+    document.getElementById('exp').innerText = exp;
+  }
+</script></body>
+ </html>
